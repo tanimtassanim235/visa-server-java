@@ -37,12 +37,13 @@ public class VisaService {
         return visaRepository.findByCreatedEmail(email);
     }
 
-    public Visa createVisa(Visa newVisa) {
+    public Map<String, Object> createVisa(Visa newVisa) {
         newVisa.setTimestamp(new Date());
-        return visaRepository.save(newVisa);
+        Visa saved = visaRepository.save(newVisa);
+        return Map.of("acknowledged", true, "insertedId", saved.getId());
     }
 
-    public Visa updateVisa(String id, Visa updatedVisa) {
+    public Map<String, Object> updateVisa(String id, Visa updatedVisa) {
         Visa visa = visaRepository.findById(id).orElse(new Visa());
         visa.setId(id);
         visa.setName(updatedVisa.getName());
@@ -56,7 +57,8 @@ public class VisaService {
         visa.setMethod(updatedVisa.getMethod());
         visa.setReqDoc(updatedVisa.getReqDoc());
         visa.setCreatedEmail(updatedVisa.getCreatedEmail());
-        return visaRepository.save(visa);
+        visaRepository.save(visa);
+        return Map.of("acknowledged", true, "modifiedCount", 1);
     }
 
     public Map<String, Object> deleteVisa(String id) {

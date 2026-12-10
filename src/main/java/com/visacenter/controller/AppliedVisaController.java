@@ -25,7 +25,7 @@ public class AppliedVisaController {
     }
 
     @PostMapping
-    public AppliedVisa applyForVisa(@RequestBody AppliedVisa newAppliedVisa) {
+    public Map<String, Object> applyForVisa(@RequestBody AppliedVisa newAppliedVisa) {
         return appliedVisaService.applyForVisa(newAppliedVisa);
     }
 

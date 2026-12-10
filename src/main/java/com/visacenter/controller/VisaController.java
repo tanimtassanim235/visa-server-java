@@ -40,7 +40,7 @@ public class VisaController {
     }
 
     @PostMapping("/visa")
-    public Visa createVisa(@RequestBody Visa newVisa) {
+    public Map<String, Object> createVisa(@RequestBody Visa newVisa) {
         return visaService.createVisa(newVisa);
     }
 
@@ -50,7 +50,7 @@ public class VisaController {
     }
 
     @PutMapping("/addedvisas/{id}")
-    public Visa updateVisa(@PathVariable String id, @RequestBody Visa updatedVisa) {
+    public Map<String, Object> updateVisa(@PathVariable String id, @RequestBody Visa updatedVisa) {
         return visaService.updateVisa(id, updatedVisa);
     }
 

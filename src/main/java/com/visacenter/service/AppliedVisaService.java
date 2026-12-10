@@ -23,8 +23,9 @@ public class AppliedVisaService {
         return appliedVisaRepository.findByApplierEmail(email);
     }
 
-    public AppliedVisa applyForVisa(AppliedVisa newAppliedVisa) {
-        return appliedVisaRepository.save(newAppliedVisa);
+    public Map<String, Object> applyForVisa(AppliedVisa newAppliedVisa) {
+        AppliedVisa saved = appliedVisaRepository.save(newAppliedVisa);
+        return Map.of("acknowledged", true, "insertedId", saved.getId());
     }
 
     public Map<String, Object> deleteAppliedVisa(String id) {
