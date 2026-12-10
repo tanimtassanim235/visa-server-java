@@ -31,7 +31,7 @@ public class Visa {
     private String createdEmail;
 
     @Field("Timestamp")
-    @JsonProperty("Timestamp")
+    @JsonProperty(value = "Timestamp", access = JsonProperty.Access.READ_ONLY)
     private Date timestamp;
 
     public Visa() {
