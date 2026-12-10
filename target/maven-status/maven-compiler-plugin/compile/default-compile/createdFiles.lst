@@ -1,0 +1,10 @@
+com\visacenter\VisaCenterApplication.class
+com\visacenter\service\AppliedVisaService.class
+com\visacenter\service\VisaService.class
+com\visacenter\config\CorsConfig.class
+com\visacenter\controller\AppliedVisaController.class
+com\visacenter\model\AppliedVisa.class
+com\visacenter\controller\VisaController.class
+com\visacenter\repository\AppliedVisaRepository.class
+com\visacenter\model\Visa.class
+com\visacenter\repository\VisaRepository.class
