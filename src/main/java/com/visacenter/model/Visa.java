@@ -24,6 +24,7 @@ public class Visa {
     private String validity;
     private String method;
 
+    @Field("req_doc")
     @JsonProperty("req_doc")
     private Object reqDoc;
 
